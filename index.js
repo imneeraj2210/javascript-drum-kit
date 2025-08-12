@@ -8,7 +8,23 @@ for( var i =0; i < numberofDrumButton; i++)
   var buttonInnerHTML = this.innerHTML;
  //console.log(buttonInnerHTML);
 
-  switch (buttonInnerHTML) {
+    makeSound(buttonInnerHTML);
+
+    buttonAnimation(buttonInnerHTML);
+
+});
+
+}
+document.addEventListener("keypress", function(event){
+    // console.log(event);
+    makeSound(event.key);
+
+    buttonAnimation(event.key);
+});
+
+function makeSound(key){
+
+    switch (key) {
     case "w":
     
         var tom1 = new Audio("sounds/tom-1.mp3");
@@ -55,13 +71,17 @@ for( var i =0; i < numberofDrumButton; i++)
     
     default: console.log(buttonInnerHTML);
         
-  }
-
-  //this.style.color="white";
-});
-
+  }  
 
 }
 
+function buttonAnimation(CurrentKey)
+{
+   var activeButtion = document.querySelector("."+ CurrentKey);
 
+   activeButtion.classList.add("pressed");
 
+   setTimeout(function(){
+    activeButtion.classList.remove("pressed")
+   },150);
+}
